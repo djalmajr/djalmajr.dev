@@ -2,6 +2,8 @@ export interface UIStrings {
   nav: {
     home: string;
     posts: string;
+    portfolio: string;
+    cv: string;
     tags: string;
     about: string;
     archives: string;
@@ -47,6 +49,15 @@ export interface UIStrings {
 
     postsTitle: string;
     postsDesc: string;
+
+    projectsTitle: string;
+    projectsDesc: string;
+
+    cvTitle: string;
+    cvDesc: string;
+    experience: string;
+    education: string;
+    viewExternal: string;
 
     archivesTitle: string;
     archivesDesc: string;

@@ -34,6 +34,29 @@ function rehypeExternalLinks() {
   };
 }
 
+// Turns ```mermaid fenced blocks into `<pre class="mermaid">` so they bypass
+// Shiki and get rendered client-side by src/scripts/mermaid.ts.
+function remarkMermaid() {
+  const escape = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return (tree: any) => {
+    const visit = (node: any) => {
+      if (!Array.isArray(node.children)) return;
+      node.children.forEach((child: any, index: number) => {
+        if (child.type === "code" && child.lang === "mermaid") {
+          node.children[index] = {
+            type: "html",
+            value: `<pre class="mermaid">${escape(child.value)}</pre>`,
+          };
+        } else {
+          visit(child);
+        }
+      });
+    };
+    visit(tree);
+  };
+}
+
 export default defineConfig({
   site: config.site.url,
   integrations: [
@@ -44,7 +67,7 @@ export default defineConfig({
         locales: { en: "en", pt: "pt", es: "es" },
       },
       filter: page =>
-        config.features?.showArchives !== false || !page.endsWith("/archives/"),
+        config.features?.showArchives !== false || !page.endsWith("/timeline/"),
     }),
   ],
   i18n: {
@@ -55,7 +78,11 @@ export default defineConfig({
     },
   },
   markdown: {
-    remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
+    remarkPlugins: [
+      remarkMermaid,
+      remarkToc,
+      [remarkCollapse, { test: "Table of contents" }],
+    ],
     rehypePlugins: [rehypeExternalLinks],
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },

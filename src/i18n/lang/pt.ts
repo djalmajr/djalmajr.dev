@@ -4,9 +4,11 @@ export default {
   nav: {
     home: "Início",
     posts: "Posts",
+    portfolio: "Portfólio",
+    cv: "CV",
     tags: "Tags",
     about: "Sobre",
-    archives: "Arquivo",
+    archives: "Linha do tempo",
     search: "Buscar",
     personal: "Pessoal",
   },
@@ -51,8 +53,18 @@ export default {
     postsTitle: "Posts",
     postsDesc: "Todos os artigos que publiquei.",
 
-    archivesTitle: "Arquivo",
-    archivesDesc: "Todos os artigos que arquivei.",
+    projectsTitle: "Portfólio",
+    projectsDesc:
+      "Uma seleção de coisas que construí e que valem menção — há muitas outras.",
+
+    cvTitle: "Currículo",
+    cvDesc: "Um pouco da minha trajetória.",
+    experience: "Experiência profissional",
+    education: "Formação",
+    viewExternal: "Ver projeto",
+
+    archivesTitle: "Linha do tempo",
+    archivesDesc: "Todos os posts, por data.",
 
     searchTitle: "Buscar",
     searchDesc: "Buscar qualquer artigo ...",

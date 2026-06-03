@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import {
+  getProjectSlug,
+  getProjectsByLocale,
+  sortProjectsByTitle,
+} from "@/utils/projects";
+import { NonDefaultLocales } from "@/i18n/locales";
+import ProjectDetailPage from "@/pages/projects/[...slug].astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return NonDefaultLocales.flatMap(locale => {
+    const localeProjects = sortProjectsByTitle(
+      getProjectsByLocale(projects, locale)
+    );
+    return localeProjects.map(project => ({
+      params: { locale, slug: getProjectSlug(project) },
+      props: { project },
+    }));
+  });
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetailPage {project} />

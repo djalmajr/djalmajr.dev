@@ -4,13 +4,18 @@ import type { GetStaticPathsOptions } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Main from "@/components/Main.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
 import Card from "@/components/Card.astro";
 import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
-import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getAllTags } from "@/utils/getAllTags";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostsByLocale } from "@/utils/getPostsByLocale";
+import {
+  getProjectSlug,
+  getProjectUrl,
+  getProjectsByLocale,
+  sortProjectsByTitle,
+} from "@/utils/projects";
 import { DEFAULT_LOCALE } from "@/i18n/locales";
 import { slugifyAll } from "@/utils/slugify";
 import { useTranslations } from "@/i18n";
@@ -18,15 +23,24 @@ import config from "@/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const projects = await getCollection("projects");
   const localePosts = getPostsByLocale(posts, DEFAULT_LOCALE);
-  const tags = getUniqueTags(localePosts);
+  const localeProjects = getProjectsByLocale(projects, DEFAULT_LOCALE);
+  const tags = getAllTags(localePosts, localeProjects);
 
   return tags.flatMap(({ tag, tagName }) => {
-    const tagPosts = getSortedPosts(
-      localePosts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
-    );
+    const items = [
+      ...getSortedPosts(
+        localePosts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
+      ).map(post => ({ kind: "post" as const, post })),
+      ...sortProjectsByTitle(
+        localeProjects.filter(({ data }) =>
+          slugifyAll(data.tags ?? []).includes(tag)
+        )
+      ).map(project => ({ kind: "project" as const, project })),
+    ];
 
-    return paginate(tagPosts, {
+    return paginate(items, {
       params: { tag },
       props: { tagName },
       pageSize: config.posts.perPage,
@@ -43,14 +57,34 @@ const t = useTranslations(locale);
 <Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}>
   <Header />
 
-  <Breadcrumb />
-
   <Main
     pageTitle={`${t.pages.tagTitle}: ${tagName}`}
     pageDesc={`${t.pages.tagDesc} "${tagName}".`}
   >
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {
+        page.data.map(item =>
+          item.kind === "post" ? (
+            <Card {...item.post} />
+          ) : (
+            <li class="my-6">
+              <a
+                href={getProjectUrl(getProjectSlug(item.project), locale)}
+                class:list={[
+                  "text-accent inline-block text-lg font-medium",
+                  "decoration-dashed underline-offset-4 hover:underline",
+                  "focus-visible:no-underline focus-visible:underline-offset-0",
+                ]}
+              >
+                <h2>{item.project.data.title}</h2>
+              </a>
+              {item.project.data.description && (
+                <p>{item.project.data.description}</p>
+              )}
+            </li>
+          )
+        )
+      }
     </ul>
   </Main>
 

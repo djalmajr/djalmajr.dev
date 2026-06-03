@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { NonDefaultLocales } from "@/i18n/locales";
-import ArchivesPage from "@/pages/archives/index.astro";
+import CvPage from "@/pages/cv.astro";
 
 export const getStaticPaths = (() =>
   NonDefaultLocales.map(locale => ({
@@ -9,4 +9,4 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 ---
 
-<ArchivesPage />
+<CvPage />

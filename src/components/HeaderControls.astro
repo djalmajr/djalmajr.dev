@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconArchive from "@/assets/icons/IconArchive.svg";
+import IconHistory from "@/assets/icons/IconHistory.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
@@ -23,17 +23,17 @@ const { locale, t, features, isActive } = Astro.props;
 {
   features.showArchives && (
     <LinkButton
-      href={getRelativeLocaleUrl(locale, "archives")}
+      href={getRelativeLocaleUrl(locale, "timeline")}
       class:list={[
         "focus-outline relative size-8",
-        { "active-nav": isActive("/archives") },
+        { "active-nav": isActive("/timeline") },
       ]}
       title={t.nav.archives}
       aria-label={t.nav.archives}
     >
-      <IconArchive class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
+      <IconHistory class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
       <span class="sr-only">{t.nav.archives}</span>
-      {isActive("/archives") && (
+      {isActive("/timeline") && (
         <IconUnderline
           aria-hidden="true"
           class="absolute bottom-0 w-6 scale-125 max-sm:inset-s-2"

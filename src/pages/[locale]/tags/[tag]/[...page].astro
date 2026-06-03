@@ -1,9 +1,10 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getAllTags } from "@/utils/getAllTags";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostsByLocale } from "@/utils/getPostsByLocale";
+import { getProjectsByLocale, sortProjectsByTitle } from "@/utils/projects";
 import { slugifyAll } from "@/utils/slugify";
 import { DEFAULT_LOCALE, NonDefaultLocales } from "@/i18n/locales";
 import TagPage from "@/pages/tags/[tag]/[...page].astro";
@@ -11,16 +12,28 @@ import config from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const projects = await getCollection("projects");
   // Tag slugs are aggregated from a single locale (English) so they stay
   // consistent across locales and counts aren't tripled.
-  const tags = getUniqueTags(getPostsByLocale(posts, DEFAULT_LOCALE));
+  const tags = getAllTags(
+    getPostsByLocale(posts, DEFAULT_LOCALE),
+    getProjectsByLocale(projects, DEFAULT_LOCALE)
+  );
   return NonDefaultLocales.flatMap(locale => {
     const localePosts = getPostsByLocale(posts, locale);
+    const localeProjects = getProjectsByLocale(projects, locale);
     return tags.flatMap(({ tag, tagName }) => {
-      const tagPosts = getSortedPosts(
-        localePosts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
-      );
-      return paginate(tagPosts, {
+      const items = [
+        ...getSortedPosts(
+          localePosts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
+        ).map(post => ({ kind: "post" as const, post })),
+        ...sortProjectsByTitle(
+          localeProjects.filter(({ data }) =>
+            slugifyAll(data.tags ?? []).includes(tag)
+          )
+        ).map(project => ({ kind: "project" as const, project })),
+      ];
+      return paginate(items, {
         params: { locale, tag },
         props: { tagName },
         pageSize: config.posts.perPage,

@@ -35,3 +35,15 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* Mermaid diagrams (rendered client-side by src/scripts/mermaid.ts). */
+pre.mermaid {
+  @apply my-6 flex justify-center border-0 bg-transparent p-0;
+}
+/* Hide the raw diagram source until the SVG has been rendered. */
+pre.mermaid:not([data-rendered]) {
+  @apply text-transparent;
+}
+pre.mermaid svg {
+  @apply h-auto max-w-full;
+}
