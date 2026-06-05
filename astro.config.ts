@@ -64,14 +64,14 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: "en",
-        locales: { en: "en", pt: "pt", es: "es" },
+        locales: { en: "en", pt: "pt" },
       },
       filter: page =>
         config.features?.showArchives !== false || !page.endsWith("/timeline/"),
     }),
   ],
   i18n: {
-    locales: ["en", "pt", "es"],
+    locales: ["en", "pt"],
     defaultLocale: "en",
     routing: {
       prefixDefaultLocale: false,

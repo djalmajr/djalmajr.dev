@@ -1,5 +1,5 @@
 /** Supported locales. Keep in sync with `i18n.locales` in astro.config.ts. */
-export const Locales = ["en", "pt", "es"] as const;
+export const Locales = ["en", "pt"] as const;
 
 export type Locale = (typeof Locales)[number];
 
@@ -18,5 +18,4 @@ export const NonDefaultLocales = Locales.filter(
 export const LocaleLabels = {
   en: "English",
   pt: "Português",
-  es: "Español",
 } as const satisfies Record<Locale, string>;

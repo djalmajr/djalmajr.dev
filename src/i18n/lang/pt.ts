@@ -20,6 +20,7 @@ export default {
     sharePostViaEmail: "Compartilhe este post por e-mail",
     tagLabel: "Tags",
     backToTop: "Voltar ao topo",
+    tableOfContents: "Nesta página",
     goBack: "Voltar",
     editPage: "Editar página",
     previousPost: "Post anterior",
@@ -31,9 +32,9 @@ export default {
     page: "Página",
   },
   home: {
-    heroTitle: "Olá, eu sou o Djalma",
+    heroTitle: "Olá, eu sou Djalma Jr.",
     heroIntro:
-      "Bem-vindo ao meu blog pessoal, onde escrevo sobre desenvolvimento de software, as ferramentas que uso e as coisas que aprendo pelo caminho.",
+      "Sou desenvolvedor de software. Este é meu espaço de engenharia — escrevo sobre construir software, as ferramentas que uso e as coisas que aprendo pelo caminho. Aqui você encontra meus projetos, o CV e anotações.",
     socialLinks: "Redes sociais",
     featured: "Destaques",
     recentPosts: "Posts recentes",

@@ -7,7 +7,7 @@ import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { site, features } = config;
+const { features } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -38,17 +38,12 @@ const isActive = (path: string) => {
 </a>
 
 <header
-  class="app-layout flex flex-col items-center justify-between sm:flex-row"
+  id="site-header"
+  class="bg-background app-layout sticky top-0 z-40 flex flex-col items-center justify-between transition-transform duration-300 motion-reduce:transition-none sm:flex-row"
 >
   <div
     class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"
   >
-    <a
-      href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none sm:max-[800px]:hidden"
-    >
-      {site.title}
-    </a>
     <nav
       id="nav-menu"
       class="flex w-full flex-col items-center sm:w-auto sm:flex-row sm:py-0"
@@ -69,6 +64,14 @@ const isActive = (path: string) => {
         id="menu-items"
         class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:items-center sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
       >
+        <li class="col-span-2">
+          <a
+            href={getRelativeLocaleUrl(locale, "")}
+            class:list={{ "active-nav": currentPath === "/" }}
+          >
+            {t.nav.home}
+          </a>
+        </li>
         <li class="col-span-2">
           <a
             href={getRelativeLocaleUrl(locale, "posts")}
@@ -99,14 +102,6 @@ const isActive = (path: string) => {
             class:list={{ "active-nav": isActive("/tags") }}
           >
             {t.nav.tags}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "about")}
-            class:list={{ "active-nav": isActive("/about") }}
-          >
-            {t.nav.about}
           </a>
         </li>
         <li
@@ -150,4 +145,44 @@ const isActive = (path: string) => {
   toggleNav();
 
   document.addEventListener("astro:after-swap", toggleNav);
+
+  // Hide the sticky header when scrolling down, reveal it when scrolling up
+  // (or near the top, or while the mobile menu is open).
+  function setupHeaderAutoHide() {
+    const header = document.querySelector<HTMLElement>("#site-header");
+    if (!header) return;
+    const HIDDEN = "-translate-y-full";
+    const TOP_THRESHOLD = 80;
+    const DELTA = 4;
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const menuOpen =
+        document.querySelector("#menu-btn")?.getAttribute("aria-expanded") ===
+        "true";
+
+      if (menuOpen || y <= TOP_THRESHOLD) {
+        header.classList.remove(HIDDEN);
+      } else if (y > lastY + DELTA) {
+        header.classList.add(HIDDEN); // scrolling down
+      } else if (y < lastY - DELTA) {
+        header.classList.remove(HIDDEN); // scrolling up
+      }
+      lastY = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Drop the listener before the next view-transition swap so re-init on
+    // astro:after-swap never stacks duplicate handlers.
+    document.addEventListener(
+      "astro:before-swap",
+      () => window.removeEventListener("scroll", onScroll),
+      { once: true }
+    );
+  }
+
+  setupHeaderAutoHide();
+
+  document.addEventListener("astro:after-swap", setupHeaderAutoHide);
 </script>
