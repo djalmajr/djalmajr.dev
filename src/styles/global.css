@@ -60,3 +60,30 @@ pre.mermaid[data-rendered]:hover {
 .mermaid-modal__content:active {
   cursor: grabbing !important;
 }
+
+/* Project screenshots: first image is the article cover; the rest is a
+   thumbnail gallery. The zoom lightbox is created inline by screenshots.ts. */
+.project-cover {
+  @apply mx-0 my-6;
+}
+.project-cover-btn {
+  @apply border-border block w-full cursor-zoom-in overflow-hidden rounded-lg border p-0;
+}
+.project-cover-btn img {
+  @apply mx-0 aspect-video h-auto w-full border-0 object-cover object-top;
+}
+.project-gallery-section {
+  @apply mt-10;
+}
+.project-gallery {
+  @apply mt-4 mb-2 grid grid-cols-2 gap-3 sm:grid-cols-3;
+}
+.project-gallery-btn {
+  @apply border-border block w-full cursor-zoom-in overflow-hidden rounded-md border p-0;
+}
+.project-gallery-btn img {
+  @apply mx-0 aspect-video h-auto w-full border-0 object-cover object-top;
+}
+.screenshot-modal__stage:active {
+  cursor: grabbing !important;
+}

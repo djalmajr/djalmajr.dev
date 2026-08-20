@@ -39,7 +39,8 @@ Everything you need to pressure-test a layout lives in the toolbar:
   mode for free-form sizing.
 - **Manual width/height inputs** with `min-width` / `min-height` constraints so
   a frame never collapses below its usable size.
-- **5 zoom levels** (50%–125%) to fit a large frame on screen or inspect detail.
+- **Zoom from 50% to 200%** in 5% steps, with − / + controls, to fit a large
+  frame on screen or inspect detail.
 - **8 drag-to-resize handles** on every edge and corner for live resizing.
 
 ## Capture without leaving the page
@@ -65,11 +66,22 @@ slots let you extend it — `<z-proto-header>` for content below the toolbar and
 ## Examples in the box
 
 The repo ships two working references: a Figma-capture popup built with
-htm/preact, and a multi-page todo app using preact-iso with client-side routing
-— enough to copy from on day one.
+htm/preact, and a multi-page todo app with hash routing so it works on GitHub
+Pages — enough to copy from on day one.
+
+## Screenshots
+
+![Z-Proto framing the docs site](/projects/z-proto/docs.png)
+
+![Example picker](/projects/z-proto/examples.png)
+
+![Todo prototype, empty state](/projects/z-proto/todo-empty.png)
+
+![Todo prototype with sample tasks](/projects/z-proto/todo.png)
 
 ## Availability
 
+- **Live demo**: [djalmajr.github.io/z-proto](https://djalmajr.github.io/z-proto/)
 - **Source**: [github.com/djalmajr/z-proto](https://github.com/djalmajr/z-proto)
 
 Open source under the MIT license.

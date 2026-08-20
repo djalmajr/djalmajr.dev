@@ -1,44 +1,33 @@
 ---
 title: "AsciiMark"
-description: "Um visualizador e editor de AsciiDoc e Markdown local-first — aplicativo de desktop e extensão para Chrome. Renderiza localmente, sem telemetria."
-date: "2025-09-01"
-tags: ["asciidoc", "markdown", "local-first", "tauri", "solidjs"]
+date: "2026-06-19"
+description: "Uma extensão para Chrome que mostra preview de arquivos .adoc e .md na aba — diagramas, matemática e syntax highlighting, sem instalar o desktop."
+tags: ["chrome-extension", "asciidoc", "markdown"]
 external_url: "https://asciimark.djalmajr.dev"
 featured: true
 ---
 
-O **AsciiMark** é um visualizador e editor local-first para **AsciiDoc e Markdown**.
-Funciona como aplicativo de desktop (Tauri) e como extensão para Chrome. A
-renderização ocorre no seu dispositivo; não há conta, servidor nem telemetria.
+O **AsciiMark** é a extensão para Chrome de AsciiDoc e Markdown. Ele transforma
+URLs `.adoc` e `.md` num preview formatado na aba — com diagramas, matemática e
+syntax highlighting. Sem conta e sem instalar o desktop.
 
-## Propósito
+O workspace de desktop é um produto separado: **[Markdraw](/pt/projects/markdraw/)**.
 
-O AsciiMark lê e escreve documentos técnicos diretamente dos arquivos locais.
-Ele trata o sistema de arquivos como a fonte da verdade e funciona offline. Os
-documentos permanecem no seu dispositivo.
+![Landing do AsciiMark](/projects/asciimark/landing.png)
 
-## Recursos
+## O que ele faz
 
-- AsciiDoc (Asciidoctor) e Markdown (markdown-it), com diagramas Mermaid/Kroki
-  e fórmulas matemáticas KaTeX.
-- Painéis divididos, abas de pré-visualização no estilo do VS Code e um modo
-  Leitura/Zen.
-- Quick Open, Command Palette, Go to Heading, Workspace Symbols e Find in Files.
-- Painel de backlinks e busca de títulos em todo o workspace.
-- Workspaces com múltiplas raízes, monitor do sistema de arquivos, arquivos
-  recentes e favoritos.
-- Sem analytics, sem telemetria, sem backend.
-
-![Painéis divididos](/projects/asciimark/split-panes.png)
-
-![Command palette](/projects/asciimark/command-palette.png)
+Instale pela
+[Chrome Web Store](https://chromewebstore.google.com/detail/asciimark/dmcihjkjbeckainfkaddpkeghlllmkbk)
+e abra um arquivo Markdown ou AsciiDoc no browser. O AsciiMark renderiza
+localmente na aba. O acesso opcional a `file://` cobre documentos locais; Kroki
+é o único host que a extensão busca, e só para blocos de diagrama que você
+escreveu.
 
 ## Disponibilidade
 
-O AsciiMark é **source-available, não open source**. O código é público para
-fins de transparência e auditorias de segurança, mas não é licenciado para
-reutilização ou redistribuição. O aplicativo é gratuito:
-
-- **Desktop** (macOS, Linux, Windows): [última versão](https://github.com/djalmajr/asciimark/releases/latest)
-- **Extensão para Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/asciimark/dmcihjkjbeckainfkaddpkeghlllmkbk)
+- **Chrome Web Store**: [AsciiMark](https://chromewebstore.google.com/detail/asciimark/dmcihjkjbeckainfkaddpkeghlllmkbk)
 - **Site**: [asciimark.djalmajr.dev](https://asciimark.djalmajr.dev)
+- **Código**: [github.com/djalmajr/asciimark](https://github.com/djalmajr/asciimark)
+
+Source-available, não open source.

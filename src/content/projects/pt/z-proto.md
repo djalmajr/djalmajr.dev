@@ -40,8 +40,8 @@ Tudo o que você precisa para testar um layout vive na toolbar:
   responsivo para dimensionar livremente.
 - **Campos manuais de largura/altura** com restrições `min-width` / `min-height`,
   para que a moldura nunca encolha abaixo do tamanho útil.
-- **5 níveis de zoom** (50%–125%) para caber uma moldura grande na tela ou
-  inspecionar detalhes.
+- **Zoom de 50% a 200%** em passos de 5%, com controles − / +, para caber uma
+  moldura grande na tela ou inspecionar detalhes.
 - **8 alças de redimensionamento por arraste** em cada borda e canto, ao vivo.
 
 ## Capture sem sair da página
@@ -69,11 +69,22 @@ toolbar e `<z-proto-extras>` para controles à direita da barra de título.
 ## Exemplos inclusos
 
 O repositório traz duas referências funcionais: um popup de captura para o Figma
-feito com htm/preact e um app de tarefas multi-página usando preact-iso com
-roteamento no cliente — o suficiente para copiar já no primeiro dia.
+feito com htm/preact e um app de tarefas multi-página com hash routing para
+funcionar no GitHub Pages — o suficiente para copiar já no primeiro dia.
+
+## Prints
+
+![Z-Proto emoldurando o site de docs](/projects/z-proto/docs.png)
+
+![Seletor de exemplos](/projects/z-proto/examples.png)
+
+![Protótipo de tarefas, estado vazio](/projects/z-proto/todo-empty.png)
+
+![Protótipo de tarefas com itens de exemplo](/projects/z-proto/todo.png)
 
 ## Disponibilidade
 
+- **Demo**: [djalmajr.github.io/z-proto](https://djalmajr.github.io/z-proto/)
 - **Código**: [github.com/djalmajr/z-proto](https://github.com/djalmajr/z-proto)
 
 Open source sob a licença MIT.
