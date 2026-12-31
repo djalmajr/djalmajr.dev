@@ -8,13 +8,13 @@ cover: /games/mare/cover.webp
 scenes:
   - name: Wooden pier
     image: /games/mare/pier.webp
-  - name: Sandbar
+  - name: Sandbank
     image: /games/mare/beach.webp
   - name: Coral reef
     image: /games/mare/reef.webp
   - name: Breakwater
     image: /games/mare/breakwater.webp
-  - name: Line of buoys
+  - name: String of buoys
     image: /games/mare/buoys.webp
   - name: Stone quay
     image: /games/mare/quay.webp
@@ -24,8 +24,8 @@ scenes:
 
 Swipe or use the arrow keys. Two equal islands merge into the next one. At 2048, the lighthouse comes on.
 
-The game is saved in the browser. Its interface is in Portuguese.
+The game is saved in the browser and, after the first visit, also plays offline. It speaks English, Portuguese and Spanish.
 
 ## Six sceneries
 
-Change them in **Ajustes** (settings), with the board in sight.
+Change them in **Settings**, with the board in sight.

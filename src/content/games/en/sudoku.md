@@ -18,7 +18,7 @@ scenes:
 
 Tap a cell and a number. On a keyboard, use the arrows and the numbers from 1 to 9.
 
-The game is saved in the browser. Its interface is in Portuguese.
+The game is saved in the browser. It speaks English, Portuguese and Spanish.
 
 ## Three themes
 

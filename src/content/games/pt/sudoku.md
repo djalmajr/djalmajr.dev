@@ -18,7 +18,7 @@ scenes:
 
 Toque numa casa e num número. No teclado, use as setas e os números de 1 a 9.
 
-A partida fica salva no navegador.
+A partida fica salva no navegador. O jogo fala português, inglês e espanhol.
 
 ## Três temas
 

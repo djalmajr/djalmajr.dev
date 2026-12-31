@@ -24,7 +24,7 @@ scenes:
 
 Deslize o dedo ou use as setas. Duas ilhas iguais se juntam e viram a próxima. No 2048, o farol acende.
 
-A partida fica salva no navegador.
+A partida fica salva no navegador e, depois da primeira visita, o jogo também funciona sem internet. Fala português, inglês e espanhol.
 
 ## Seis cenários
 
