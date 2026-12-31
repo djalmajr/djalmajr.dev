@@ -4,8 +4,6 @@ description: "The sudoku you know in three worlds, and the same game goes on whe
 order: 2
 play_url: "https://games.djalmajr.dev/sudoku/"
 source_url: "https://github.com/djalmajr/sudoku"
-color: "#2f5a14"
-card: /games/sudoku/card.webp
 cover: /games/sudoku/cover.webp
 scenes:
   - name: Garden

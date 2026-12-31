@@ -61,10 +61,8 @@ const games = defineCollection({
     order: z.number(),
     play_url: z.url(),
     source_url: z.url().optional(),
-    // Colors of the play button, taken from the game itself.
-    color: z.string(),
-    card: z.string(),
     cover: z.string(),
+    // The first one is also the thumbnail in the list.
     scenes: z.array(z.object({ name: z.string(), image: z.string() })),
   }),
 });

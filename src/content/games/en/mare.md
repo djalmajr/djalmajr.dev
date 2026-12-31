@@ -4,8 +4,6 @@ description: "A 2048 played on a cove: every tile is an island, and every move i
 order: 1
 play_url: "https://games.djalmajr.dev/mare/"
 source_url: "https://github.com/djalmajr/mare"
-color: "#0f5f70"
-card: /games/mare/card.webp
 cover: /games/mare/cover.webp
 scenes:
   - name: Wooden pier

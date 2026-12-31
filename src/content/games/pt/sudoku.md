@@ -4,8 +4,6 @@ description: "O sudoku de sempre em três mundos, e a mesma partida continua qua
 order: 2
 play_url: "https://games.djalmajr.dev/sudoku/"
 source_url: "https://github.com/djalmajr/sudoku"
-color: "#2f5a14"
-card: /games/sudoku/card.webp
 cover: /games/sudoku/cover.webp
 scenes:
   - name: Canteiro

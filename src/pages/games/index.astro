@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import PlayButton from "@/components/PlayButton.astro";
+import PlayLink from "@/components/PlayLink.astro";
 import { getGames, getGameSlug } from "@/utils/games";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -21,43 +21,43 @@ const games = await getGames(locale);
   <Header />
 
   <Main pageTitle={t.pages.gamesTitle} pageDesc={t.pages.gamesDesc}>
-    <ul class="mt-8 mb-12 grid gap-10 sm:grid-cols-2 sm:gap-8">
+    <ul>
       {
         games.map(game => {
-          const { title, description, card, color, play_url } = game.data;
+          const { title, description, play_url, scenes } = game.data;
           const url = getRelativeLocaleUrl(
             locale,
             `games/${getGameSlug(game)}`
           );
           return (
-            <li class="group flex flex-col items-start">
+            <li class="my-6 flex items-start gap-4 sm:gap-6">
               <a
                 href={url}
                 tabindex="-1"
                 aria-hidden="true"
-                class="block w-full overflow-hidden rounded-lg"
+                class="w-28 shrink-0 sm:w-40"
               >
                 <img
-                  src={card}
+                  src={scenes[0].image}
                   alt=""
-                  width="1200"
-                  height="880"
-                  class="aspect-4/3 w-full object-cover transition-transform duration-400 group-hover:scale-103 motion-reduce:transition-none"
+                  width="160"
+                  height="160"
+                  class="aspect-square w-full rounded-md object-cover"
                 />
               </a>
-              <h2 class="mt-4 text-lg font-medium">
+              <div>
                 <a
                   href={url}
-                  class="text-accent decoration-dashed underline-offset-4 hover:underline"
+                  class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"
                 >
-                  {title}
+                  <h2>{title}</h2>
                 </a>
-              </h2>
-              <p class="mt-1 mb-4">{description}</p>
-              <div class="mt-auto">
-                <PlayButton href={play_url} color={color}>
-                  {`${t.pages.play} ${title}`}
-                </PlayButton>
+                <p>{description}</p>
+                <p class="mt-2">
+                  <PlayLink href={play_url} label={`${t.pages.play} ${title}`}>
+                    {t.pages.play}
+                  </PlayLink>
+                </p>
               </div>
             </li>
           );
