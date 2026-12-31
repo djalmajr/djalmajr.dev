@@ -29,6 +29,11 @@ export default defineAstroPaperConfig({
   },
   socials: [
     { name: "github", url: "https://github.com/djalmajr" },
+    {
+      name: "linkedin",
+      url: "https://www.linkedin.com/in/djalmajr/",
+      linkTitle: "Djalma Jr. on LinkedIn",
+    },
     { name: "x", url: "https://x.com/dj4lm4jr" },
   ],
   shareLinks: [
