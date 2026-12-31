@@ -1,0 +1,13 @@
+---
+type Props = { href: string; color: string };
+
+const { href, color } = Astro.props;
+---
+
+<a
+  href={href}
+  style={`background-color: ${color}`}
+  class="game-play inline-block rounded-full px-6 py-2.5 text-lg leading-snug font-bold text-white transition-[filter] hover:brightness-115"
+>
+  <slot />
+</a>

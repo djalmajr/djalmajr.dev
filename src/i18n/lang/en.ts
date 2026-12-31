@@ -5,6 +5,7 @@ export default {
     home: "Home",
     posts: "Posts",
     portfolio: "Portfolio",
+    games: "Games",
     cv: "CV",
     tags: "Tags",
     about: "About",
@@ -57,6 +58,12 @@ export default {
     projectsTitle: "Portfolio",
     projectsDesc:
       "A selection of things I've built worth mentioning — there are many more.",
+
+    gamesTitle: "Games",
+    gamesDesc:
+      "Classic games set in other worlds. They open in the browser, no account needed.",
+    play: "Play",
+    sourceCode: "Source code",
 
     cvTitle: "Curriculum Vitae",
     cvDesc: "A bit of my background.",

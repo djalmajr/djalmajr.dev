@@ -50,6 +50,25 @@ const projects = defineCollection({
   }),
 });
 
+const games = defineCollection({
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/games",
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number(),
+    play_url: z.url(),
+    source_url: z.url().optional(),
+    // Colors of the play button, taken from the game itself.
+    color: z.string(),
+    card: z.string(),
+    cover: z.string(),
+    scenes: z.array(z.object({ name: z.string(), image: z.string() })),
+  }),
+});
+
 const cv = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/cv" }),
   schema: z.object({
@@ -79,4 +98,4 @@ const cv = defineCollection({
   }),
 });
 
-export const collections = { posts, pages, projects, cv };
+export const collections = { posts, pages, projects, games, cv };

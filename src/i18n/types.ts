@@ -3,6 +3,7 @@ export interface UIStrings {
     home: string;
     posts: string;
     portfolio: string;
+    games: string;
     cv: string;
     tags: string;
     about: string;
@@ -53,6 +54,11 @@ export interface UIStrings {
 
     projectsTitle: string;
     projectsDesc: string;
+
+    gamesTitle: string;
+    gamesDesc: string;
+    play: string;
+    sourceCode: string;
 
     cvTitle: string;
     cvDesc: string;

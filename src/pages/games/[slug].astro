@@ -1,0 +1,91 @@
+---
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import PlayButton from "@/components/PlayButton.astro";
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import { DEFAULT_LOCALE } from "@/i18n/locales";
+import { getGames, getGameSlug, type Game } from "@/utils/games";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const games = await getGames(DEFAULT_LOCALE);
+  return games.map(game => ({
+    params: { slug: getGameSlug(game) },
+    props: { game },
+  }));
+}
+
+type Props = { game: Game };
+
+const { game } = Astro.props;
+const { title, description, color, cover, play_url, scenes, source_url } =
+  game.data;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+
+const { Content } = await render(game);
+---
+
+<Layout title={`${title} | ${config.site.title}`} description={description}>
+  <Header />
+
+  <div class="app-layout">
+    <LinkButton
+      href={getRelativeLocaleUrl(locale, "games")}
+      class="focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2 inline-flex items-center"
+    >
+      <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+      <span>{t.nav.games}</span>
+    </LinkButton>
+  </div>
+
+  <Main pageTitle={title} pageDesc={description} flush>
+    <PlayButton href={play_url} color={color}>{t.pages.play}</PlayButton>
+
+    <img src={cover} alt="" class="mt-6 mb-10 h-auto w-full rounded-lg" />
+
+    <article class="app-prose max-w-[65ch]">
+      <Content />
+    </article>
+
+    <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3">
+      {
+        scenes.map(({ name, image }) => (
+          <li>
+            <img
+              src={image}
+              alt=""
+              loading="lazy"
+              class="h-auto w-full rounded-md"
+            />
+            <span class="mt-1.5 block text-sm">{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      source_url && (
+        <p class="mt-10 mb-12">
+          <a
+            href={source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent decoration-dashed underline-offset-4 hover:underline"
+          >
+            {t.pages.sourceCode} &rarr;
+          </a>
+        </p>
+      )
+    }
+  </Main>
+
+  <Footer />
+</Layout>
