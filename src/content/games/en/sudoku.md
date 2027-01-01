@@ -3,7 +3,6 @@ title: "Sudoku"
 description: "The sudoku you know in three worlds, and the same game goes on when you change."
 order: 2
 play_url: "https://games.djalmajr.dev/sudoku/"
-source_url: "https://github.com/djalmajr/sudoku"
 cover: /games/sudoku/cover.webp
 scenes:
   - name: Garden

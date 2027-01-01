@@ -3,7 +3,6 @@ title: "Sudoku"
 description: "O sudoku de sempre em três mundos, e a mesma partida continua quando você troca."
 order: 2
 play_url: "https://games.djalmajr.dev/sudoku/"
-source_url: "https://github.com/djalmajr/sudoku"
 cover: /games/sudoku/cover.webp
 scenes:
   - name: Canteiro
