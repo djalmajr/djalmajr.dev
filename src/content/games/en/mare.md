@@ -2,7 +2,7 @@
 title: "Maré"
 description: "A 2048 played on a cove: every tile is an island, and every move is a wave."
 order: 1
-play_url: "https://games.djalmajr.dev/mare/"
+play_url: "https://games.zommehq.com/mare/"
 cover: /games/mare/cover.webp
 scenes:
   - name: Wooden pier
