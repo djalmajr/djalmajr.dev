@@ -1,0 +1,5 @@
+# The games are one entry of the portfolio now.
+/games /projects/games/ 301
+/games/* /projects/games/ 301
+/pt/games /pt/projects/games/ 301
+/pt/games/* /pt/projects/games/ 301

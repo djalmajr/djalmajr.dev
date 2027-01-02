@@ -1,7 +1,10 @@
 import type { ResolvedAstroPaperConfig } from "@/types/config";
 import { getAssetPath } from "./withBase";
 
-const publicFiles = import.meta.glob("/public/*", { eager: false });
+// The names that begin with "_" are settings of Cloudflare Pages, such as _redirects.
+const publicFiles = import.meta.glob(["/public/*", "!/public/_*"], {
+  eager: false,
+});
 
 function existsInPublic(filename: string): boolean {
   return `/public/${filename}` in publicFiles;
