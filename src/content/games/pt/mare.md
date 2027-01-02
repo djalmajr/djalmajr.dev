@@ -2,7 +2,7 @@
 title: "Maré"
 description: "Um 2048 numa enseada: cada bloco é uma ilha, e cada jogada é uma onda."
 order: 1
-play_url: "https://games.djalmajr.dev/mare/"
+play_url: "https://games.zommehq.com/mare/"
 cover: /games/mare/cover.webp
 scenes:
   - name: Píer de madeira
